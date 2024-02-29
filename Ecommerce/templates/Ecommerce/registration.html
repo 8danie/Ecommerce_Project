@@ -1,0 +1,21 @@
+{% extends "Ecommerce/base.html" %}
+{% load static %}
+{% block title %}Créer un compte{% endblock title %}Créer un compte
+{% block content %}
+    <div class="container">
+        <div class="row my-3">
+            <div class="col-sm-6 offset-sm-3">
+                <h3>Formulaire d'enregistrement</h3>
+                <hr>
+                <form action="" method="post" novalidate class="shadow p-5">
+                    {% csrf_token %}
+                    {% for fm in form %}
+                        {{fm.label_tag}} {{fm}} <small class="text-danger">{{fm.errors|striptags}}</small>
+                        <br>
+                    {% endfor %}
+                    <input type="submit" value="Submit" class="btn btn-primary"><br>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock content %}
