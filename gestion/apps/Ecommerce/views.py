@@ -1,10 +1,14 @@
+from rest_framework.response import Response
+from gestion.apps.Ecommerce.models import Category, Product
+from rest_framework.viewsets import ReadOnlyModelViewSet, ModelViewSet
+from rest_framework.decorators import action
+from gestion.apps.Ecommerce.permissions import IsAdminAuthenticated
+from gestion.apps.Ecommerce import serializers
 from django.shortcuts import render, redirect
-from . models import Product
 from django.core.paginator import Paginator
+from django.views.generic import View
 from . import forms
 from django.contrib.auth import login, authenticate
-from django.views.generic import View
-# Create your views here.
 
 
 def index(request):
@@ -62,3 +66,59 @@ class LoginPageView(View):
 
         return render(request, 'Ecommerce/login.html',
                       context={'form': form, 'message': message})
+
+
+class CategoryViewset(ReadOnlyModelViewSet):
+
+    serializer_class = serializers.CategorySerializer
+
+    def get_queryset(self):
+        return Category.objects.filter(is_active=True)
+
+
+class AdminCategoryViewset(ModelViewSet):
+
+    serializer_class = serializers.CategorySerializer
+
+    permission_classes = [IsAdminAuthenticated]
+
+    def get_queryset(self):
+        return Category.objects.all()
+
+
+class MultipleSerializerMixin:
+    detail_serializer_class = None
+
+    def get_serializer_class(self):
+        if self.action == 'retrieve' and self.detail_serializer_class is not None:
+            return self.detail_serializer_class
+        return super().get_serializer_class()
+
+
+class ProductViewset(MultipleSerializerMixin, ReadOnlyModelViewSet):
+
+    serializer_class = serializers.ProductListSerializer
+    detail_serializer_class = serializers.ProductDetailSerializer
+
+    def get_queryset(self):
+        queryset = Product.objects.filter(is_active=True)
+        category_id = self.request.GET.get('category')
+        if category_id is not None:
+            queryset = queryset.filter(category_id=category_id)
+        return queryset
+
+    @action(detail=True, methods=['post'])
+    def disable(self, request, pk):
+        self.get_object().disable()
+        return Response()
+
+
+class AdminProductViewset(MultipleSerializerMixin, ModelViewSet):
+
+    serializer_class = serializers.ProductListSerializer
+    detail_serializer_class = serializers.ProductDetailSerializer
+
+    permission_classes = [IsAdminAuthenticated]
+
+    def get_queryset(self):
+        return Product.objects.all()

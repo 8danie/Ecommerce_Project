@@ -54,7 +54,7 @@
                 <div class="card-body">
                     <div id="aa{{ product.id }}" class="card-title">{{ product.title }}</div>
                     <div id="price{{ product.id }}" style="color:orange" class="card-text">Prix : {{ product.price }} FBU</div>
-                    <a href="{{ product.id }}" class="btn btn-warning">Voire</a>
+                    <a href="{{ product.id }}" class="btn btn-warning">Voir</a>
                     <button id="{{ product.id }}" class="btn ted btn-success">Acheter</button>
                 </div>
             </div>
@@ -69,7 +69,7 @@
                     <li class="page-item">
                         <a class="page-link" href="?page={{ products.previous_page_number }}">Precedent</a>
                     </li>
-                {% endif %}    
+                {% endif %}
 
                     <li class="page-item active">
                         <a class="page-link" href="?page={{ products.number }}">{{ products.number }}</a>
@@ -79,7 +79,7 @@
                     <li class="page-item">
                         <a class="page-link" href="?page={{ products.next_page_number }}">Suivant</a>
                     </li>
-                {% endif %} 
+                {% endif %}
 
             </ul>
         </div>

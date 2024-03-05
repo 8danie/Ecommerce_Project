@@ -2,8 +2,16 @@ __pycache__/
 
 db.sqlite3
 
-localsettings.py
+local_settings.py
 
 media/
 
 ENV/
+
+requirements.txt
+re
+sys
+EDjango
+
+backup.json
+pgadmin4/
