@@ -1,0 +1,96 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-03-07 14:25+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+#: gestion/apps/Ecommerce/models.py:12
+msgid "Creator"
+msgstr ""
+
+#: gestion/apps/Ecommerce/models.py:13
+msgid "Subscriber"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/base.html:28
+msgid "Home"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/base.html:31
+msgid "Products"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/base.html:36
+msgid "Basket"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/base.html:42
+#: gestion/apps/Ecommerce/templates/Ecommerce/category.html:9
+msgid "Categories"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/base.html:45
+msgid "Carpentry"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/base.html:46
+msgid "Plumbing"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/base.html:47
+msgid "Others"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/base.html:52
+msgid "Login"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/base.html:55
+#: gestion/apps/Ecommerce/templates/Ecommerce/registration.html:5
+msgid "Create an account"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/detail.html:16
+#: gestion/apps/Ecommerce/templates/Ecommerce/index.html:58
+msgid "Price"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/detail.html:21
+#: gestion/apps/Ecommerce/templates/Ecommerce/index.html:60
+msgid "Buy"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/index.html:25
+#: gestion/apps/Ecommerce/templates/Ecommerce/index.html:72
+msgid "Previous"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/index.html:29
+#: gestion/apps/Ecommerce/templates/Ecommerce/index.html:82
+msgid "Next"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/index.html:44
+msgid "Search"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/index.html:59
+msgid "View"
+msgstr ""
+
+#: gestion/apps/Ecommerce/templates/Ecommerce/registration.html:10
+msgid "Registration Form"
+msgstr ""

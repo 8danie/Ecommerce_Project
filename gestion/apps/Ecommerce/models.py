@@ -2,14 +2,15 @@ from django.db import models, transaction
 from django.db.models.fields.related import ForeignKey
 from django.contrib.auth.models import AbstractUser
 import requests
+from django.utils.translation import gettext_lazy as _
 
 # Create your models here.
 
 
 class User(AbstractUser):
     class RoleChoices(models.TextChoices):
-        CREATOR = "CR", ("Creator")
-        SUBSCRIBER = "SB", ("Subscriber")
+        CREATOR = "CR", _("Creator")
+        SUBSCRIBER = "SB", _("Subscriber")
     profile_photo = models.ImageField()
     role = models.CharField(max_length=30, choices=RoleChoices.choices)
 

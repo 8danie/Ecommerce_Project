@@ -9,6 +9,7 @@ from django.core.paginator import Paginator
 from django.views.generic import View
 from . import forms
 from django.contrib.auth import login, authenticate
+from django.utils.translation import gettext as _
 
 
 def index(request):

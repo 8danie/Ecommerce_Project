@@ -1,5 +1,7 @@
 {% extends "Ecommerce/base.html" %}
 {% load static %}
+{% load il8n %}
+
 {% block banner-slider %}
     <div id="carouselExampleIndicators" class="carousel slide">
         <div class="carousel-indicators">
@@ -20,11 +22,11 @@
         </div>
         <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
+        <span class="visually-hidden">{% trans 'Previous' %}</span>
         </button>
         <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
         <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
+        <span class="visually-hidden">{% trans 'Next' %}</span>
         </button>
     </div>
 {% endblock banner-slider %}
@@ -39,7 +41,7 @@
                         <input type="search" placeholder="Entrez le nom du produit que vous cherchez" name="item-name" class="form-control form-control-borderless">
                     </div>
                     <div class="col-auto">
-                        <button type="submit" class="btn btn-sucess">Recherche</button>
+                        <button type="submit" class="btn btn-sucess">{% trans 'Search' %}</button>
                     </div>
                 </div>
             </form>
@@ -53,9 +55,9 @@
                 <img src="{{ product.image.url }}" alt="" class="card-ing-top">
                 <div class="card-body">
                     <div id="aa{{ product.id }}" class="card-title">{{ product.title }}</div>
-                    <div id="price{{ product.id }}" style="color:orange" class="card-text">Prix : {{ product.price }} FBU</div>
-                    <a href="{{ product.id }}" class="btn btn-warning">Voir</a>
-                    <button id="{{ product.id }}" class="btn ted btn-success">Acheter</button>
+                    <div id="price{{ product.id }}" style="color:orange" class="card-text">{% trans 'Price' %} : {{ product.price }} FBU</div>
+                    <a href="{{ product.id }}" class="btn btn-warning">{% trans 'View' %}</a>
+                    <button id="{{ product.id }}" class="btn ted btn-success">{% trans 'Buy' %}</button>
                 </div>
             </div>
         </div>
@@ -67,7 +69,7 @@
             <ul class="pagination">
                 {% if products.has_previous %}
                     <li class="page-item">
-                        <a class="page-link" href="?page={{ products.previous_page_number }}">Precedent</a>
+                        <a class="page-link" href="?page={{ products.previous_page_number }}">{% trans 'Previous' %}</a>
                     </li>
                 {% endif %}
 
@@ -77,7 +79,7 @@
 
                 {% if products.has_next %}
                     <li class="page-item">
-                        <a class="page-link" href="?page={{ products.next_page_number }}">Suivant</a>
+                        <a class="page-link" href="?page={{ products.next_page_number }}">{% trans 'Next' %}</a>
                     </li>
                 {% endif %}
 

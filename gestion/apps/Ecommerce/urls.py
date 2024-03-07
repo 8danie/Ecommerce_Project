@@ -3,6 +3,7 @@ from . import views
 from gestion.settings.settings import DEBUG, MEDIA_URL, MEDIA_ROOT
 from django.conf.urls.static import static
 
+
 urlpatterns = [
     path("", views.index, name="home"),
     path('<int:myid>', views.detail, name="detail"),
@@ -10,7 +11,6 @@ urlpatterns = [
     # path("registration/", views.CustomerRegistrationView.as_view(),
     #     name="registration"),
     # path('login/', views.LoginPageView.as_view(), name='login'),
-
 ]
 if DEBUG:
     urlpatterns += static(

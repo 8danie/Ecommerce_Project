@@ -18,6 +18,7 @@ from django.urls import path, include
 from gestion.apps.Ecommerce import views
 from rest_framework import routers
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from django.conf.urls.i18n import i18n_patterns
 
 
 router = routers.SimpleRouter()
@@ -31,7 +32,6 @@ router.register('admin/product', views.AdminProductViewset,
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('gestion.apps.Ecommerce.urls')),
     path('api-auth/', include('rest_framework.urls',
                               namespace='rest_framework')),
     path('api/', include(router.urls)),
@@ -41,3 +41,8 @@ urlpatterns = [
          name='token_refresh'),
 
 ]
+
+urlpatterns += i18n_patterns(
+    path('', include('gestion.apps.Ecommerce.urls')),
+
+)
