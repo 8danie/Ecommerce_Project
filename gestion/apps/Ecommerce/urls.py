@@ -7,6 +7,16 @@ from django.conf.urls.static import static
 urlpatterns = [
     path("", views.index, name="home"),
     path('<int:myid>', views.detail, name="detail"),
+    path('gallery/', views.gallery, name="gallery"),
+    path('about/', views.about, name="about"),
+    path('cart/', views.cart, name="cart"),
+    path('checkout/', views.checkout, name="checkout"),
+    path('account/', views.account, name="account"),
+    path('contact/', views.contact, name="contact"),
+    path('shop_detail/', views.shop_detail, name="shop_detail"),
+    path('shop/', views.shop, name="shop"),
+    path('wishlist/', views.wishlist, name="wishlist"),
+
     # path("category/", views.CategoryView.as_view(), name="category"),
     # path("registration/", views.CustomerRegistrationView.as_view(),
     #     name="registration"),

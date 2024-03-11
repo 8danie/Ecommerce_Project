@@ -11,7 +11,6 @@ from . import forms
 from django.contrib.auth import login, authenticate
 from django.utils.translation import gettext as _
 
-
 def index(request):
     products = Product.objects.all()
     item_name = request.GET.get('item-name')
@@ -28,6 +27,33 @@ def detail(request, myid):
     products = Product.objects.get(id=myid)
     return render(request, 'Ecommerce/detail.html', {'products': products})
 
+def gallery(request):
+    return render(request, 'Ecommerce/gallery.html')
+
+
+def about(request):
+    return render(request, 'Ecommerce/about.html')
+
+def cart(request):
+    return render(request, 'Ecommerce/cart.html')
+
+def checkout(request):
+    return render(request, 'Ecommerce/checkout.html')
+
+def contact(request):
+    return render(request, 'Ecommerce/contact-us.html')
+
+def account(request):
+    return render(request, 'Ecommerce/my-account.html')
+
+def shop_detail(request):
+    return render(request, 'Ecommerce/shop-detail.html')
+
+def shop(request):
+    return render(request, 'Ecommerce/shop.html')
+
+def wishlist(request):
+    return render(request, 'Ecommerce/wishlist.html')
 
 class CategoryView(View):
     def get(self, request, val):
