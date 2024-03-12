@@ -9,14 +9,32 @@ from django.utils.translation import gettext_lazy as _
 
 class User(AbstractUser):
     class RoleChoices(models.TextChoices):
-        CREATOR = "CR", _("Creator")
-        SUBSCRIBER = "SB", _("Subscriber")
+        SELLER = "SR", _("Seller")
+        CUSTOMER = "CR", _("Customer")
     profile_photo = models.ImageField()
     role = models.CharField(max_length=30, choices=RoleChoices.choices)
 
 
+class Departement(models.Model):
+    name = models.CharField(max_length=50)
+    description = models.CharField(max_length=150)
+    responsable = models.CharField(max_length=30)
+    date_added = models.DateTimeField(auto_now=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['date_added']
+
+    def __str__(self):
+        return self.name
+
+
 class Category(models.Model):
     name = models.CharField(max_length=50)
+    description = models.CharField(max_length=150, null=True)
+    departement = ForeignKey(
+            Departement, related_name='departement', on_delete=models.CASCADE, null=True)
+    image = models.ImageField(upload_to="image", null=True)
     date_added = models.DateTimeField(auto_now=True)
     is_active = models.BooleanField(default=True)
 
@@ -37,21 +55,20 @@ class Category(models.Model):
 
 
 class Product(models.Model):
-    title = models.CharField(max_length=50)
-    price = models.IntegerField()
+    name = models.CharField(max_length=50, null=True)
     description = models.TextField()
+    price = models.IntegerField()
     category = ForeignKey(
             Category, related_name='categorie', on_delete=models.CASCADE)
     image = models.ImageField(upload_to="image")
     date_added = models.DateTimeField(auto_now=True)
     is_active = models.BooleanField(default=True)
-    in_stock = models.BooleanField(default=True)
 
     class Meta:
         ordering = ['date_added']
 
     def __str__(self):
-        return self.title
+        return self.name
 
     def call_external_api(self, method, url):
         return requests.request(method, url)
