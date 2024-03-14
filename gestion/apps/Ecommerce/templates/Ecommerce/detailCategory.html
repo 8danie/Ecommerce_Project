@@ -1,0 +1,11 @@
+{% extends "Ecommerce/base.html" %}
+{% load static %}
+{% block content %}
+
+<h1>{{ products.name }} </h1>
+<p> Description : {{ products.description }} </p>
+<p> Name : {{ products.name }} </p>
+<p> Category : {{ products.category.name }} </p>
+
+
+{% endblock content %}

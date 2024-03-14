@@ -4,12 +4,13 @@ from rest_framework.viewsets import ReadOnlyModelViewSet, ModelViewSet
 from rest_framework.decorators import action
 from gestion.apps.Ecommerce.permissions import IsAdminAuthenticated
 from gestion.apps.Ecommerce import serializers
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
 from django.views.generic import View
 from . import forms
 from django.contrib.auth import login, authenticate
 from django.utils.translation import gettext as _
+from django.contrib import messages
 
 def index(request):
     departements = Departement.objects.all()
@@ -54,26 +55,25 @@ def allCategory(request):
 
     return render(request, 'Ecommerce/category.html', {'categories': categories, 'products': products})
 
-    '''
-    products = Product.objects.filter(is_active='True')
-    categories = Category.objects.all()
 
-    catg = request.GET.get('categories')
-    if catg:
-        products = Product.objects.filter(category= catg)
+'''class detailCategoryView(View):
+    def get(self, request, category_id, product_id):
+        categories = get_object_or_404(Category, id=category_id)
+        products = get_object_or_404(Product, id=product_id, category=categories)
+        return render(request, 'Ecommerce/detailCategory.html', {'products': products})'''
+def productView(request, category_id, product_id):
+    if(Category.objects.filter(id=category_id, is_active=True)):
+        if(Product.objects.filter(id=product_id, is_active=True)):
+            products = Product.objects.filter(id=product_id, is_active=True).first
+            context = {'products': products}
+        else:
+            messages.error(request, "No such product found")
+            return redirect('category')
     else:
-        products = Product.objects.filter(is_active='True')
-    
-    context = {'products': products, 'categories': categories}
+            messages.error(request, "No such category found")
+            return redirect('category')
+    return render(request, "Ecommerce/detailCategory.html", context)
 
-    return render(request, 'Ecommerce/detailCategory.html', context)
-
-    '''
-
-
-def detail(request, myid):
-    products = Product.objects.get(id=myid)
-    return render(request, 'Ecommerce/detail.html', {'products': products})
 
 def gallery(request):
     fProducts = Product.objects.all()
