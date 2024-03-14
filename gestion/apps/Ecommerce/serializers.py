@@ -1,12 +1,24 @@
 from rest_framework import serializers
-from gestion.apps.Ecommerce.models import Category, Product
+from gestion.apps.Ecommerce.models import Departement, Category, Product
 
+
+class DepartementSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Departement
+        fields = ['id', 'name', 'description', 'responsable','date_added', 'is_active']
+
+    def validate_name(self, value):
+        if Departement.objects.filter(name=value).exists():
+            raise serializers.ValidationError('Departement already exists')
+        return value
+    
 
 class CategorySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Category
-        fields = ['id', 'name', 'date_added', 'is_active']
+        fields = ['id', 'name', 'description', 'departement', 'date_added', 'is_active']
 
     def validate_name(self, value):
         if Category.objects.filter(name=value).exists():
@@ -18,17 +30,17 @@ class ProductListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Product
-        fields = ['id', 'title', 'price', 'date_added', 'description',
+        fields = ['id', 'name', 'price', 'date_added', 'description',
                   'category', 'ecoscore']
 
-    def validate_title(self, value):
-        if Product.objects.filter(title=value).exists():
+    def validate_name(self, value):
+        if Product.objects.filter(name=value).exists():
             raise serializers.ValidationError('Product already exists')
         return value
 
     def validate(self, data):
-        if data['title'] not in data['description']:
-            raise serializers.ValidationError('Title must be in description')
+        if data['name'] not in data['description']:
+            raise serializers.ValidationError('name must be in description')
         return data
 
 

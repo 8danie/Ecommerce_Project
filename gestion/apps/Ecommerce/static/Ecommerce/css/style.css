@@ -2411,12 +2411,12 @@
      margin-bottom: 15px;
 }
  .contact-form-right .form-group .form-control::-moz-placeholder{
-     color: #999999;
+    color: #999999;
 }
  .contact-form-right .form-group .form-control{
      border-radius: 0px;
      min-height: 40px;
-}
+}form-group
  .contact-form-right .form-group {
      margin-bottom: 30px;
      position: relative;

@@ -1,0 +1,210 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+  <head>
+  	<title>Sign Up</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
+
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+	
+	<link rel="stylesheet" href="{% static 'Ecommerce/signup/css/style.css' %}">
+
+		<!-- Bootstrap CSS Main Top -->
+		<!-- <link rel="stylesheet" href="{% static 'Ecommerce/css/bootstrap.min.css' %}">-->
+		<!-- Site CSS -->
+		<link rel="stylesheet" href="{% static 'Ecommerce/css/style.css' %}">
+		<!-- Responsive CSS -->
+		<link rel="stylesheet" href="{% static 'Ecommerce/css/responsive.css' %}">
+		<!-- Custom CSS -->
+		<link rel="stylesheet" href="{% static 'Ecommerce/css/custom.css' %}">
+
+	</head>
+	<body>
+				    <!-- Start Main Top -->
+					<div class="main-top">
+						<div class="container-fluid">
+							<div class="row">
+								<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+									<div class="custom-select-box">
+										<select id="basic" class="selectpicker show-tick form-control" data-placeholder="$ USD">
+											<option>¥ JPY</option>
+											<option>$ USD</option>
+											<option>€ EUR</option>
+										</select>
+									</div>
+									<div class="right-phone-box">
+										<p>Call US :- <a href="#"> +11 900 800 100</a></p>
+									</div>
+									<div class="our-link">
+										<ul>
+											<li><a href="#"><i class="fa fa-user s_color"></i> My Account</a></li>
+											<li><a href="#"><i class="fas fa-location-arrow"></i> Our location</a></li>
+											<li><a href="#"><i class="fas fa-headset"></i> Contact Us</a></li>
+										</ul>
+									</div>
+								</div>
+								<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+									<div class="login-box">
+										<select id="basic" class="selectpicker show-tick form-control" data-placeholder="Sign In">
+											<option>Register Here</option>
+											<option>Sign In</option>
+										</select>
+									</div>
+									<div class="text-slid-box">
+										<div id="offer-box" class="carouselTicker">
+											<ul class="offer-box">
+												<li>
+													<i class="fab fa-opencart"></i> 20% off Entire Purchase Promo code: offT80
+												</li>
+												<li>
+													<i class="fab fa-opencart"></i> 50% - 80% off on Vegetables
+												</li>
+												<li>
+													<i class="fab fa-opencart"></i> Off 10%! Shop Vegetables
+												</li>
+												<li>
+													<i class="fab fa-opencart"></i> Off 50%! Shop Now
+												</li>
+												<li>
+													<i class="fab fa-opencart"></i> Off 10%! Shop Vegetables
+												</li>
+												<li>
+													<i class="fab fa-opencart"></i> 50% - 80% off on Vegetables
+												</li>
+												<li>
+													<i class="fab fa-opencart"></i> 20% off Entire Purchase Promo code: offT30
+												</li>
+												<li>
+													<i class="fab fa-opencart"></i> Off 50%! Shop Now 
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- End Main Top -->
+	<section class="ftco-section">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-6 text-center mb-5">
+					<h2 class="heading-section">Sign Up</h2>
+				</div>
+			</div>
+			<div class="row justify-content-center">
+				<div class="col-lg-10">
+					<div class="wrap d-md-flex">
+						<div class="text-wrap p-4 p-lg-5 d-flex img d-flex align-items-end" style="background-image: url({% static 'Ecommerce/login/images/bg.jpg'%});">
+							<div class="text w-100">
+								<h2 class="mb-4">Welcome to signup form</h2>
+								<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+							</div>
+			      </div>
+						<div class="login-wrap p-4 p-md-5">
+	      			<h3 class="mb-3">Create an account</h3>
+							<form action="#" class="signup-form">
+								<div class="row">
+									<div class="col-md-12">
+										<div class="form-group d-flex align-items-center">
+					      			<label class="label" for="name">Full Name</label>
+											{{ form.username }}
+								</div>
+									</div>
+									<div class="col-md-12">
+										<div class="form-group d-flex align-items-center">
+					      			<label class="label" for="email">Email Address</label>
+											{{ form.email }}
+								</div>
+									</div>
+									<div class="col-md-12">
+										<div class="form-group d-flex align-items-center">
+					      			<label class="label" for="phone">Phone no.</label>
+											{{ form.phone }}
+								</div>
+									</div>
+									<div class="col-md-12">
+										<div class="form-group d-flex align-items-center">
+				            	<label class="label" for="password">Password</label>
+											{{ form.password1 }}
+							</div>
+									</div>
+									<div class="col-md-12">
+										<div class="form-group d-flex align-items-center">
+				            	<label class="label" for="password">Confirm Password</label>
+											{{ form.password2 }}
+							</div>
+									</div>
+									<div class="col-md-12">
+										<div class="form-group d-flex align-items-center">
+					      			<label class="label" for="website">Website</label>
+					      			<input type="text" class="form-control" placeholder="Website">
+					      		</div>
+									</div>
+									<div class="col-md-12 my-4">
+										<div class="form-group">
+				            	<div class="w-100">
+					            	<label class="checkbox-wrap checkbox-primary">I agree all statements in terms of service
+												  <input type="checkbox" checked>
+												  <span class="checkmark"></span>
+												</label>
+											</div>
+				            </div>
+									</div>
+									<div class="col-md-12">
+										<div class="form-group">
+				            	<button type="submit" class="btn btn-secondary submit p-3">Create an account</button>
+				            </div>
+									</div>
+								</div>
+
+		          </form>
+		          <div class="social-wrap">
+		          	<p class="or">
+		          		<span>or</span>
+		          	</p>
+		      			<p class="mb-3 text-center">Signup with this services</p>
+		      			<p class="social-media d-flex justify-content-center">
+		      				<a href="#" class="social-icon google d-flex align-items-center justify-content-center"><span class="fa fa-google"></span></a>
+									<a href="#" class="social-icon facebook d-flex align-items-center justify-content-center"><span class="fa fa-facebook"></span></a>
+									<a href="#" class="social-icon twitter d-flex align-items-center justify-content-center"><span class="fa fa-twitter"></span></a>
+								</p>
+	          	</div>
+		          <div class="w-100 text-center">
+								<p class="mt-4">I'm already a member! <a href="{% url 'login' %}">Sign In</a></p>
+		          </div>
+		        </div>
+		      </div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<script src="{% static 'Ecommerce/signup/js/jquery.min.js' %}"></script>
+  <script src="{% static 'Ecommerce/signup/js/popper.js' %}"></script>
+  <script src="{% static 'Ecommerce/signup/js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'Ecommerce/signup/js/main.js' %}"></script>
+
+     <!-- ALL JS FILES Main Top -->
+	 <script src="{% static 'Ecommerce/js/jquery-3.2.1.min.js' %}"></script>
+	 <script src="{% static 'Ecommerce/js/popper.min.js' %}"></script>
+	 <script src="{% static 'Ecommerce/js/bootstrap.min.js' %}"></script>
+	 <!-- ALL PLUGINS -->
+	 <script src="{% static 'Ecommerce/js/jquery.superslides.min.js' %}"></script>
+	 <script src="{% static 'Ecommerce/js/bootstrap-select.js' %}"></script>
+	 <script src="{% static 'Ecommerce/js/inewsticker.js' %}"></script>
+	 <script src="{% static 'Ecommerce/js/bootsnav.js' %}"></script>
+	 <script src="{% static 'Ecommerce/js/images-loded.min.js' %}"></script>
+	 <script src="{% static 'Ecommerce/js/isotope.min.js' %}"></script>
+	 <script src="{% static 'Ecommerce/js/owl.carousel.min.js' %}"></script>
+	 <script src="{% static 'Ecommerce/js/baguetteBox.min.js' %}"></script>
+	 <script src="{% static 'Ecommerce/js/form-validator.min.js' %}"></script>
+	 <script src="{% static 'Ecommerce/js/contact-form-script.js' %}"></script>
+	 <script src="{% static 'Ecommerce/js/custom.js' %}"></script>
+
+	</body>
+</html>
+

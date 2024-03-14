@@ -17,7 +17,7 @@ class User(AbstractUser):
 
 class Departement(models.Model):
     name = models.CharField(max_length=50)
-    description = models.CharField(max_length=150)
+    description = models.CharField(max_length=300)
     responsable = models.CharField(max_length=30)
     date_added = models.DateTimeField(auto_now=True)
     is_active = models.BooleanField(default=True)
@@ -31,7 +31,7 @@ class Departement(models.Model):
 
 class Category(models.Model):
     name = models.CharField(max_length=50)
-    description = models.CharField(max_length=150, null=True)
+    description = models.CharField(max_length=300, null=True)
     departement = ForeignKey(
             Departement, related_name='departement', on_delete=models.CASCADE, null=True)
     image = models.ImageField(upload_to="image", null=True)
@@ -59,7 +59,7 @@ class Product(models.Model):
     description = models.TextField()
     price = models.IntegerField()
     category = ForeignKey(
-            Category, related_name='categorie', on_delete=models.CASCADE)
+            Category, related_name='products', related_query_name='product', on_delete=models.CASCADE)
     image = models.ImageField(upload_to="image")
     date_added = models.DateTimeField(auto_now=True)
     is_active = models.BooleanField(default=True)
