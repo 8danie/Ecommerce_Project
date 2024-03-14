@@ -16,7 +16,7 @@ urlpatterns = [
     path('shop_detail/', views.shop_detail, name="shop_detail"),
     path('shop/', views.shop, name="shop"),
     path('wishlist/', views.wishlist, name="wishlist"),
-    path('category/', views.detailCategory, name="category"),
+    path('category/', views.allCategory, name="category"),
 
     path('login/', views.LoginPageView.as_view(), name="login"),
     path('signup/', views.CustomerRegistrationView.as_view(), name="signup"),

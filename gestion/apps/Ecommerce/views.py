@@ -17,7 +17,7 @@ def index(request):
     if item_name != '' and item_name is not None:
         departements = Departement.objects.filter(name__icontains=item_name)
 
-    paginator = Paginator(departements, 5)
+    paginator = Paginator(departements, 3)
     page = request.GET.get('page')
     departements = paginator.get_page(page)
 
@@ -33,9 +33,8 @@ def index(request):
     return render(request, 'Ecommerce/index.html', {'departements': departements, 'categories': categories})
 
 
-def detailCategory(request):
+def allCategory(request):
     categories = Category.objects.all()
-    fproduct = Product.objects.all()
     item_name = request.GET.get('item-name')
     if item_name != '' and item_name is not None:
         categories = Category.objects.filter(name__icontains=item_name)
@@ -49,17 +48,11 @@ def detailCategory(request):
     if item_name != '' and item_name is not None:
         products = Product.objects.filter(title__icontains=item_name)
 
-    catg = request.GET.get('categories')
-    if catg:
-        products = Product.objects.filter(category= catg)
-    else:
-        products = Product.objects.filter(is_active='True')
-
     paginator = Paginator(products, 4)
     page = request.GET.get('page')
     products = paginator.get_page(page)
 
-    return render(request, 'Ecommerce/detailCategory.html', {'categories': categories, 'products': products, 'fproduct': fproduct})
+    return render(request, 'Ecommerce/category.html', {'categories': categories, 'products': products})
 
     '''
     products = Product.objects.filter(is_active='True')
@@ -83,8 +76,13 @@ def detail(request, myid):
     return render(request, 'Ecommerce/detail.html', {'products': products})
 
 def gallery(request):
-    return render(request, 'Ecommerce/gallery.html')
+    fProducts = Product.objects.all()
 
+    paginator = Paginator(fProducts, 12)
+    page = request.GET.get('page')
+    fProducts = paginator.get_page(page)
+
+    return render(request, 'Ecommerce/gallery.html', {'fProducts': fProducts})
 
 def about(request):
     return render(request, 'Ecommerce/about.html')

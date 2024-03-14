@@ -33,7 +33,7 @@ class Category(models.Model):
     name = models.CharField(max_length=50)
     description = models.CharField(max_length=300, null=True)
     departement = ForeignKey(
-            Departement, related_name='departement', on_delete=models.CASCADE, null=True)
+            Departement, related_name='categories', on_delete=models.CASCADE, null=True)
     image = models.ImageField(upload_to="image", null=True)
     date_added = models.DateTimeField(auto_now=True)
     is_active = models.BooleanField(default=True)
