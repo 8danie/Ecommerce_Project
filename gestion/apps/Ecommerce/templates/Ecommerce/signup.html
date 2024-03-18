@@ -2,92 +2,93 @@
 {% load static %}
 <html lang="en">
   <head>
-  	<title>Sign Up</title>
+  	<title>Login</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" rel="stylesheet">
 
 	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 	
-	<link rel="stylesheet" href="{% static 'Ecommerce/signup/css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'Ecommerce/login/css/style.css' %}">
 
-		<!-- Bootstrap CSS Main Top -->
-		<!-- <link rel="stylesheet" href="{% static 'Ecommerce/css/bootstrap.min.css' %}">-->
-		<!-- Site CSS -->
-		<link rel="stylesheet" href="{% static 'Ecommerce/css/style.css' %}">
-		<!-- Responsive CSS -->
-		<link rel="stylesheet" href="{% static 'Ecommerce/css/responsive.css' %}">
-		<!-- Custom CSS -->
-		<link rel="stylesheet" href="{% static 'Ecommerce/css/custom.css' %}">
+
+	<!-- Bootstrap CSS Main Top -->
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="{% static 'Ecommerce/css/style.css' %}">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="{% static 'Ecommerce/css/responsive.css' %}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'Ecommerce/css/custom.css' %}">
 
 	</head>
-	<body>
-				    <!-- Start Main Top -->
-					<div class="main-top">
-						<div class="container-fluid">
-							<div class="row">
-								<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
-									<div class="custom-select-box">
-										<select id="basic" class="selectpicker show-tick form-control" data-placeholder="$ USD">
-											<option>¥ JPY</option>
-											<option>$ USD</option>
-											<option>€ EUR</option>
-										</select>
-									</div>
-									<div class="right-phone-box">
-										<p>Call US :- <a href="#"> +11 900 800 100</a></p>
-									</div>
-									<div class="our-link">
-										<ul>
-											<li><a href="#"><i class="fa fa-user s_color"></i> My Account</a></li>
-											<li><a href="#"><i class="fas fa-location-arrow"></i> Our location</a></li>
-											<li><a href="#"><i class="fas fa-headset"></i> Contact Us</a></li>
-										</ul>
-									</div>
-								</div>
-								<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
-									<div class="login-box">
-										<select id="basic" class="selectpicker show-tick form-control" data-placeholder="Sign In">
-											<option>Register Here</option>
-											<option>Sign In</option>
-										</select>
-									</div>
-									<div class="text-slid-box">
-										<div id="offer-box" class="carouselTicker">
-											<ul class="offer-box">
-												<li>
-													<i class="fab fa-opencart"></i> 20% off Entire Purchase Promo code: offT80
-												</li>
-												<li>
-													<i class="fab fa-opencart"></i> 50% - 80% off on Vegetables
-												</li>
-												<li>
-													<i class="fab fa-opencart"></i> Off 10%! Shop Vegetables
-												</li>
-												<li>
-													<i class="fab fa-opencart"></i> Off 50%! Shop Now
-												</li>
-												<li>
-													<i class="fab fa-opencart"></i> Off 10%! Shop Vegetables
-												</li>
-												<li>
-													<i class="fab fa-opencart"></i> 50% - 80% off on Vegetables
-												</li>
-												<li>
-													<i class="fab fa-opencart"></i> 20% off Entire Purchase Promo code: offT30
-												</li>
-												<li>
-													<i class="fab fa-opencart"></i> Off 50%! Shop Now 
-												</li>
-											</ul>
-										</div>
-									</div>
+	<body class="img js-fullheight" style="background-image: url({% static 'Ecommerce/login/images/bg.jpg'%});">
+		    <!-- Start Main Top -->
+			<div class="main-top">
+				<div class="container-fluid">
+					<div class="row">
+						<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+							<div class="custom-select-box">
+								<select id="basic" class="selectpicker show-tick form-control" data-placeholder="$ USD">
+									<option>¥ JPY</option>
+									<option>$ USD</option>
+									<option>€ EUR</option>
+								</select>
+							</div>
+							<div class="right-phone-box">
+								<p>Call US :- <a href="#"> +11 900 800 100</a></p>
+							</div>
+							<div class="our-link">
+								<ul>
+									<li><a href="#"><i class="fa fa-user s_color"></i> My Account</a></li>
+									<li><a href="#"><i class="fas fa-location-arrow"></i> Our location</a></li>
+									<li><a href="#"><i class="fas fa-headset"></i> Contact Us</a></li>
+								</ul>
+							</div>
+						</div>
+						<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+							<div class="login-box">
+								<select id="basic" class="selectpicker show-tick form-control" data-placeholder="Sign In">
+									<option>Register Here</option>
+									<option>Sign In</option>
+								</select>
+							</div>
+							<div class="text-slid-box">
+								<div id="offer-box" class="carouselTicker">
+									<ul class="offer-box">
+										<li>
+											<i class="fab fa-opencart"></i> 20% off Entire Purchase Promo code: offT80
+										</li>
+										<li>
+											<i class="fab fa-opencart"></i> 50% - 80% off on Vegetables
+										</li>
+										<li>
+											<i class="fab fa-opencart"></i> Off 10%! Shop Vegetables
+										</li>
+										<li>
+											<i class="fab fa-opencart"></i> Off 50%! Shop Now
+										</li>
+										<li>
+											<i class="fab fa-opencart"></i> Off 10%! Shop Vegetables
+										</li>
+										<li>
+											<i class="fab fa-opencart"></i> 50% - 80% off on Vegetables
+										</li>
+										<li>
+											<i class="fab fa-opencart"></i> 20% off Entire Purchase Promo code: offT30
+										</li>
+										<li>
+											<i class="fab fa-opencart"></i> Off 50%! Shop Now 
+										</li>
+									</ul>
 								</div>
 							</div>
 						</div>
 					</div>
-					<!-- End Main Top -->
+				</div>
+			</div>
+		    <!-- End Main Top -->
+
 	<section class="ftco-section">
 		<div class="container">
 			<div class="row justify-content-center">

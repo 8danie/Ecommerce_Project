@@ -2,10 +2,19 @@
 {% load static %}
 {% block content %}
 
-<h1>{{ products.name }} </h1>
-<p> Description : {{ products.description }} </p>
-<p> Name : {{ products.name }} </p>
-<p> Category : {{ products.category.name }} </p>
+<div class="row py-3 py-lg-0 mb-0 position-relative align-items-center" style="min-height: 400px;"> 
+    <div class="col-lg-6 bg-holder rounded-ts-lg rounded-te-lg rounded-lg-te-0 p-3">
+        <img src="{{ products.image.url }}" alt="Image" style="width: 100%; object-fit: none;">
+    </div>
+    
+    <div class="p-3 col-lg-6">
+        <h1> <strong>{{ products.name }}</strong> </h1>
+        <p style="font-size: 18px;"> Description : {{ products.description }} </p>
+        <p style="font-size: 18px;"> Name : {{ products.name }} </p>
+        <p style="font-size: 18px;"> Category : {{ products.category.name }} </p>
+    </div>
+ </div>
+
 
 
 {% endblock content %}
