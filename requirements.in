@@ -14,3 +14,9 @@ rest-framework-simplejwt==0.0.2
 sqlparse==0.4.4
 typing_extensions==4.10.0
 urllib3==2.2.1
+redis==5.0.3
+redis-tools
+django-redis==5.4.0
+pip-tools==7.4.1
+
+

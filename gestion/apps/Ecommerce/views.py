@@ -11,19 +11,30 @@ from . import forms
 from django.contrib.auth import login, authenticate
 from django.utils.translation import gettext as _
 from django.contrib import messages
+from django.core.cache import cache
+from django.conf import settings
 
 
 def index(request):
-    departements = Departement.objects.all()
+    # recuperation des departements depuis le cache s'ils existent
+    departements = cache.get('departments')
+    if departements is None:
+        departements = Departement.objects.all()
+        cache.set('departments', departements, settings.CACHE_TIMEOUT)
+
     item_name = request.GET.get("item-name")
-    if item_name != "" and item_name is not None:
-        departements = Departement.objects.filter(name__icontains=item_name)
+    if item_name and item_name != "":
+        departements = departements.filter(name__icontains=item_name)
 
     paginator = Paginator(departements, 3)
     page = request.GET.get("page")
     departements = paginator.get_page(page)
 
-    categories = Category.objects.all()
+    # recuperation des categories depuis le cache s ils existent
+    categories = cache.get('categories')
+    if categories is None:
+        categories = Category.objects.all()
+        cache.set('categories', categories, settings.CACHE_TIMEOUT)
 
     paginator = Paginator(categories, 4)
     page = request.GET.get("page")
@@ -74,7 +85,11 @@ def productView(request, category_id, product_id):
 
 
 def gallery(request):
-    fProducts = Product.objects.all()
+    fProducts =  cache.get("products")
+    if fProducts is None:
+        fProducts = Product.objects.all()
+        cache.set("products", fProducts,settings.CACHE_TIMEOUT)
+
 
     paginator = Paginator(fProducts, 12)
     page = request.GET.get("page")
@@ -191,7 +206,11 @@ class ProductViewset(MultipleSerializerMixin, ReadOnlyModelViewSet):
     detail_serializer_class = serializers.ProductDetailSerializer
 
     def get_queryset(self):
-        queryset = Product.objects.filter(is_active=True)
+        products = cache.get("products")
+        if products is None:
+            products = Product.objects.all(is_active=True)
+            cache.set("products", products, timeout=settings.CACHE_TIMEOUT)
+        queryset = products
         category_id = self.request.GET.get("category")
         if category_id is not None:
             queryset = queryset.filter(category_id=category_id)
