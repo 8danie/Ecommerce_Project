@@ -3,6 +3,7 @@ from django.db.models.fields.related import ForeignKey
 from django.contrib.auth.models import AbstractUser
 import requests
 from django.utils.translation import gettext_lazy as _
+from gestion.apps.Ecommerce.manager import ProductManager
 
 
 # Create your models here.
@@ -59,11 +60,12 @@ class Product(models.Model):
     name = models.CharField(max_length=50, null=True)
     description = models.TextField()
     price = models.IntegerField()
-    category = ForeignKey(
-            Category, related_name='products', related_query_name='product', on_delete=models.CASCADE)
+    category = models.ForeignKey(
+        Category, related_name='products', related_query_name='product', on_delete=models.CASCADE)
     image = models.ImageField(upload_to="image")
     date_added = models.DateTimeField(auto_now=True)
     is_active = models.BooleanField(default=True)
+    objects = ProductManager()
 
     class Meta:
         ordering = ['date_added']

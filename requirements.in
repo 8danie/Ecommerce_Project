@@ -18,5 +18,3 @@ redis==5.0.3
 redis-tools
 django-redis==5.4.0
 pip-tools==7.4.1
-
-

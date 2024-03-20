@@ -48,7 +48,7 @@ def index(request):
 
 
 def allCategory(request):
-    categories = Category.objects.all()
+    categories = Category.objects.annotate(total_products=Count('products'))
     item_name = request.GET.get("item-name")
     if item_name != "" and item_name is not None:
         categories = Category.objects.filter(name__icontains=item_name)
@@ -136,6 +136,8 @@ def signup(request):
 
 class CategoryView(View):
     def get(self, request, val):
+        category = Category.objects.get(id=val)
+        total_price = Product.objects.filter(category=category).aggregate(total_price=Sum('price'))
         products = Product.objects.filter(category=val)
         title = Product.objects.filter(category=val).values("title")
         return render(request, "Ecommerce/category.html", locals())
