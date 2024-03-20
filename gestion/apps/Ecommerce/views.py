@@ -72,8 +72,8 @@ def allCategory(request):
 
 def productView(request, category_id, product_id):
     if Category.objects.filter(id=category_id, is_active=True):
-        if Product.objects.filter(id=product_id, is_active=True):
-            products = Product.objects.filter(id=product_id, is_active=True).first
+        if Product.objects.filter(id=product_id):
+            products = Product.objects.filter(id=product_id).first
             context = {"products": products}
         else:
             messages.error(request, "No such product found")
@@ -210,7 +210,7 @@ class ProductViewset(MultipleSerializerMixin, ReadOnlyModelViewSet):
     def get_queryset(self):
         products = cache.get("products")
         if products is None:
-            products = Product.objects.all(is_active=True)
+            products = Product.objects.all()
             cache.set("products", products, timeout=settings.CACHE_TIMEOUT)
         queryset = products
         category_id = self.request.GET.get("category")
