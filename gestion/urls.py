@@ -13,36 +13,30 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
+from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
-from django.urls import path, include
-from gestion.apps.Ecommerce import views
+from django.urls import include, path
 from rest_framework import routers
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
-from django.conf.urls.i18n import i18n_patterns
 
+from gestion.apps.Ecommerce import views
 
 router = routers.SimpleRouter()
-router.register('category', views.CategoryViewset, basename='category')
-router.register('product', views.ProductViewset, basename='product')
-router.register('admin/category', views.AdminCategoryViewset,
-                basename='admin-category')
-router.register('admin/product', views.AdminProductViewset,
-                basename='admin-product')
+router.register("category", views.CategoryViewset, basename="category")
+router.register("product", views.ProductViewset, basename="product")
+router.register("admin/category", views.AdminCategoryViewset, basename="admin-category")
+router.register("admin/product", views.AdminProductViewset, basename="admin-product")
 
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('api-auth/', include('rest_framework.urls',
-                              namespace='rest_framework')),
-    path('api/', include(router.urls)),
-    path('api/token/', TokenObtainPairView.as_view(),
-         name='token_obtain_pair'),
-    path('api/token/refresh', TokenRefreshView.as_view(),
-         name='token_refresh'),
-
+    path("admin/", admin.site.urls),
+    path("api-auth/", include("rest_framework.urls", namespace="rest_framework")),
+    path("api/", include(router.urls)),
+    path("api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
+    path("api/token/refresh", TokenRefreshView.as_view(), name="token_refresh"),
 ]
 
 urlpatterns += i18n_patterns(
-    path('', include('gestion.apps.Ecommerce.urls')),
-
+    path("", include("gestion.apps.Ecommerce.urls")),
 )

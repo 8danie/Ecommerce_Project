@@ -21,3 +21,7 @@
                     =>     gestion/apps/Ecommerce/models/   class Product
 
 - J aurais mettre les transations , mais il semble que pour le moment , on a pas besoin de les utiliser 
+
+
+
+[improving departement search functionality, line 28 - 34  ](gestion/apps/Ecommerce/views.py)

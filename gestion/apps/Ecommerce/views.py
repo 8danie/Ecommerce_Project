@@ -1,40 +1,48 @@
-from rest_framework.response import Response
-from gestion.apps.Ecommerce.models import Departement, Category, Product
-from rest_framework.viewsets import ReadOnlyModelViewSet, ModelViewSet
-from rest_framework.decorators import action
-from gestion.apps.Ecommerce.permissions import IsAdminAuthenticated
-from gestion.apps.Ecommerce import serializers
-from django.shortcuts import render, redirect, get_object_or_404
-from django.core.paginator import Paginator
-from django.views.generic import View
-from . import forms
-from django.contrib.auth import login, authenticate
-from django.utils.translation import gettext as _
-from django.contrib import messages
-from django.core.cache import cache
 from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth import authenticate, login
+from django.core.cache import cache
+from django.core.paginator import Paginator
+from django.db.models.functions import Lower, Unaccent
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
+from django.views.generic import View
+from rest_framework.decorators import action
+from rest_framework.response import Response
+from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
+
+from gestion.apps.Ecommerce import serializers
+from gestion.apps.Ecommerce.models import Category, Departement, Product
+from gestion.apps.Ecommerce.permissions import IsAdminAuthenticated
+
+from . import forms
 
 
 def index(request):
     # recuperation des departements depuis le cache s'ils existent
-    departements = cache.get('departments')
+    departements = cache.get("departments")
     if departements is None:
         departements = Departement.objects.all()
-        cache.set('departments', departements, settings.CACHE_TIMEOUT)
+        cache.set("departments", departements, settings.CACHE_TIMEOUT)
 
     item_name = request.GET.get("item-name")
     if item_name and item_name != "":
-        departements = departements.filter(name__icontains=item_name)
+        departements = departements.annotate(
+            name_unaccent_lower=Unaccent(Lower("name")),
+            responsible_unaccent_lower=Unaccent(Lower("responsable")),
+        ).filter(
+            Q(name_unaccent_lower=item_name) | Q(responsible_unaccent_lower=item_name)
+        )
 
     paginator = Paginator(departements, 3)
     page = request.GET.get("page")
     departements = paginator.get_page(page)
 
     # recuperation des categories depuis le cache s ils existent
-    categories = cache.get('categories')
+    categories = cache.get("categories")
     if categories is None:
         categories = Category.objects.all()
-        cache.set('categories', categories, settings.CACHE_TIMEOUT)
+        cache.set("categories", categories, settings.CACHE_TIMEOUT)
 
     paginator = Paginator(categories, 4)
     page = request.GET.get("page")
@@ -48,7 +56,7 @@ def index(request):
 
 
 def allCategory(request):
-    categories = Category.objects.annotate(total_products=Count('products'))
+    categories = Category.objects.annotate(total_products=Count("products"))
     item_name = request.GET.get("item-name")
     if item_name != "" and item_name is not None:
         categories = Category.objects.filter(name__icontains=item_name)
@@ -85,11 +93,10 @@ def productView(request, category_id, product_id):
 
 
 def gallery(request):
-    fProducts =  cache.get("products")
+    fProducts = cache.get("products")
     if fProducts is None:
         fProducts = Product.objects.all()
-        cache.set("products", fProducts,settings.CACHE_TIMEOUT)
-
+        cache.set("products", fProducts, settings.CACHE_TIMEOUT)
 
     paginator = Paginator(fProducts, 12)
     page = request.GET.get("page")
@@ -137,7 +144,9 @@ def signup(request):
 class CategoryView(View):
     def get(self, request, val):
         category = Category.objects.get(id=val)
-        total_price = Product.objects.filter(category=category).aggregate(total_price=Sum('price'))
+        total_price = Product.objects.filter(category=category).aggregate(
+            total_price=Sum("price")
+        )
         products = Product.objects.filter(category=val)
         title = Product.objects.filter(category=val).values("title")
         return render(request, "Ecommerce/category.html", locals())
