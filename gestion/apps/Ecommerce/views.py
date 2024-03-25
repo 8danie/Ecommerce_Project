@@ -1,9 +1,9 @@
 from django.conf import settings
+from django.db.models import Q
 from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from django.core.cache import cache
 from django.core.paginator import Paginator
-from django.db.models.functions import Lower, Unaccent
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 from django.views.generic import View
@@ -27,13 +27,8 @@ def index(request):
 
     item_name = request.GET.get("item-name")
     if item_name and item_name != "":
-        departements = departements.annotate(
-            name_unaccent_lower=Unaccent(Lower("name")),
-            responsible_unaccent_lower=Unaccent(Lower("responsable")),
-        ).filter(
-            Q(name_unaccent_lower=item_name) | Q(responsible_unaccent_lower=item_name)
-        )
-
+        departements = departements.filter(Q(name__unaccent__lower__trigram_similar=item_name) |
+                                           Q(responsable__unaccent__lower__trigram_similar=item_name) )
     paginator = Paginator(departements, 3)
     page = request.GET.get("page")
     departements = paginator.get_page(page)
