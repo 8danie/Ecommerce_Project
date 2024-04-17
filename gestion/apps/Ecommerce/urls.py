@@ -8,6 +8,7 @@ urlpatterns = [
     path("", views.index, name="home"),
     path('gallery/', views.gallery, name="gallery"),
     path('about/', views.about, name="about"),
+    path('about/readMore/', views.readMore, name="readMore"),
     path('cart/', views.cart, name="cart"),
     path('checkout/', views.checkout, name="checkout"),
     path('account/', views.account, name="account"),
@@ -17,7 +18,9 @@ urlpatterns = [
     path('wishlist/', views.wishlist, name="wishlist"),
     path('category/', views.allCategory, name="category"),
 
+    path('detailDepartement/<int:departement_id>/category/<int:category_id>', views.detailDepartementView, name="detailDepartement"),
     path('detailCategory/<int:category_id>/product/<int:product_id>', views.productView, name="detailCategory"),
+
     # path('detailProduct/<slug:product_slug>/', views.detailProduct, name="detailProduct"),
 
 

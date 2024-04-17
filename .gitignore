@@ -2,7 +2,6 @@ __pycache__/
 
 db.sqlite3
 
-local_settings.py
 
 
 
@@ -15,4 +14,6 @@ EDjango
 
 backup.json
 pgadmin4/
+
+local_settings.py
 

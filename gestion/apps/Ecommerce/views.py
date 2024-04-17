@@ -59,6 +59,20 @@ def allCategory(request):
     )
 
 
+def detailDepartementView(request, departement_id, category_id):
+    if Departement.objects.filter(id=departement_id, is_active=True):
+        if Category.objects.filter(id=category_id, is_active=True):
+            categories = Category.objects.filter(id=category_id, is_active=True).first
+            context = {"categories": categories}
+        else:
+            messages.error(request, "No such product found")
+            return redirect("home")
+    else:
+        messages.error(request, "No such departement found")
+        return redirect("home")
+    return render(request, "Ecommerce/detailDepartement.html", context)
+
+
 def productView(request, category_id, product_id):
     if Category.objects.filter(id=category_id, is_active=True):
         if Product.objects.filter(id=product_id, is_active=True):
@@ -85,6 +99,9 @@ def gallery(request):
 
 def about(request):
     return render(request, "Ecommerce/about.html")
+
+def readMore(request):
+    return render(request, "Ecommerce/readMore.html")
 
 
 def cart(request):

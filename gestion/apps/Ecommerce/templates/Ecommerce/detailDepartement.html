@@ -1,0 +1,19 @@
+{% extends "Ecommerce/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="row py-3 py-lg-0 mb-0 position-relative align-items-center" style="min-height: 400px;"> 
+    <div class="col-lg-6 bg-holder rounded-ts-lg rounded-te-lg rounded-lg-te-0 p-3">
+        <img src="{{ categories.image.url }}" alt="Image" style="width: 100%; object-fit: none;">
+    </div>
+    
+    <div class="p-3 col-lg-6">
+        <h1> <strong>{{ categories.name }}</strong> </h1>
+        <p style="font-size: 18px;"> Description : {{ categories.description }} </p>
+        <p style="font-size: 18px;"> Name : {{ categories.name }} </p>
+        <p style="font-size: 18px;"> Category : {{ categories.departement.name }} </p>
+    </div>
+</div>
+
+
+{% endblock content %}

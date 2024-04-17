@@ -1,6 +1,6 @@
 from django.db import models, transaction
 from django.db.models.fields.related import ForeignKey
-from django.contrib.auth.models import AbstractUser
+from django.contrib.auth.models import AbstractUser, Group
 import requests
 from django.utils.translation import gettext_lazy as _
 
@@ -13,6 +13,18 @@ class User(AbstractUser):
         CUSTOMER = "CR", _("Customer")
     profile_photo = models.ImageField()
     role = models.CharField(max_length=30, choices=RoleChoices.choices)
+
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if self.role == self.RoleChoices.SELLER:
+            group = Group.objects.get(name="sellers")
+            group.user_set.add(self)
+        elif self.role == self.RoleChoices.CUSTOMER:
+            group = Group.objects.get(name="customers")
+            group.user_set.add(self)
+        else:
+            Group.objects.get(name="admin").user_set.add(self)
 
 
 class Departement(models.Model):
@@ -79,3 +91,4 @@ class Product(models.Model):
                                           'https://world.openfoodfacts.org/api/v0/product/3229820787015.json')
         if response.status_code == 200:
             return response.json()['product']['ecoscore_grade']
+
