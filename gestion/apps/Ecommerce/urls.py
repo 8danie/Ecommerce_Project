@@ -5,7 +5,7 @@ from django.conf.urls.static import static
 
 
 urlpatterns = [
-    path("", views.index, name="home"),
+    path("home/", views.index, name="home"),
     path('gallery/', views.gallery, name="gallery"),
     path('about/', views.about, name="about"),
     path('about/readMore/', views.readMore, name="readMore"),
@@ -24,7 +24,7 @@ urlpatterns = [
     # path('detailProduct/<slug:product_slug>/', views.detailProduct, name="detailProduct"),
 
 
-    path('login/', views.LoginPageView.as_view(), name="login"),
+    path('', views.LoginPageView.as_view(), name="login"),
     path('signup/', views.CustomerRegistrationView.as_view(), name="signup"),
 
     # path("category/", views.CategoryView.as_view(), name="category"),
