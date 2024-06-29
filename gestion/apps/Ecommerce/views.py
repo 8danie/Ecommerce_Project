@@ -147,8 +147,6 @@ class CustomerRegistrationView(View):
     def get(self, request):
         form = forms.CustomerRegistrationForm()
         return render(request, "Ecommerce/signup.html", locals())
-    def post (self, request):
-        
 
 
 class LoginPageView(View):
@@ -173,13 +171,12 @@ class LoginPageView(View):
                 login(request, user)
                 return redirect("home")
 
-        message = "Login Failed: Your user ID or password is incorrect"
+        message = f'{"Login Failed !"}'
 
         return render(
             request, "Ecommerce/login.html", context={"form": form, "message": message}
         )
 
-# API'S CONFIGURATION
 
 class CategoryViewset(ReadOnlyModelViewSet):
     serializer_class = serializers.CategorySerializer

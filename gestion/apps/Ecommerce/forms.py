@@ -8,6 +8,8 @@ class CustomerRegistrationForm(UserCreationForm):
     email = forms.CharField(widget=forms.EmailInput(
         attrs={'class': 'form-control',  'placeholder' : 'example@email.com'}))
     
+    phone = forms.CharField(label='Phone Number', widget=forms.TextInput(
+        attrs={'class': 'form-control',  'placeholder' : '+257'}))
     
     password1 = forms.CharField(label='Password', widget=forms.PasswordInput(
         attrs={'class': 'form-control',  'placeholder' : 'Password'}))
